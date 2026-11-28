@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-rules-sync"
+version = "0.1.0"
+description = "Sync AI coding agent rules and MCP configs across Codex, Claude Code, Cursor, Windsurf, Copilot, and Gemini CLI from one single source of truth."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "HbuAsherLucas" }]
+keywords = ["codex", "claude-code", "cursor", "windsurf", "mcp", "agents", "ai-coding", "cli"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Build Tools",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/HbuAsherLucas/agent-rules-sync"
+Repository = "https://github.com/HbuAsherLucas/agent-rules-sync"
+Issues = "https://github.com/HbuAsherLucas/agent-rules-sync/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+agent-rules-sync = "agent_rules_sync.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
