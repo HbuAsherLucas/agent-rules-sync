@@ -40,6 +40,9 @@ def main(argv: list[str] | None = None) -> int:
     p_check = sub.add_parser("check", help="CI drift gate: exit 0 if all target files match .agent-rules/, else exit 1.")
     p_check.add_argument("--targets", help="Comma-separated target list override.")
 
+    p_status = sub.add_parser("status", help="Show sync status table for every configured target file.")
+    p_status.add_argument("--targets", help="Comma-separated target list override.")
+
     args = parser.parse_args(argv)
     root = Path(args.root).resolve()
 
@@ -102,6 +105,12 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"  [{status}] {path}")
             return 1
         print("OK: all agent rule & MCP files are in sync.")
+        return 0
+
+    if args.command == "status":
+        for art, status, _ in compute_diffs(root, artifacts):
+            badge = "ok" if status == "unchanged" else ("missing" if status == "create" else "drifted")
+            print(f"[{badge:7}] {art.target:9} -> {art.rel_path}")
         return 0
 
     return 2

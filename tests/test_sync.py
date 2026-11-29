@@ -26,8 +26,9 @@ def test_init_sync_check_and_drift_detection(tmp_path: Path):
     ]:
         assert (tmp_path / expected).exists(), f"missing {expected}"
 
-    # After sync, check passes
+    # After sync, check passes and status runs cleanly
     assert main(["--root", root, "check"]) == 0
+    assert main(["--root", root, "status"]) == 0
 
     # Manual edit causes drift -> check fails -> re-sync fixes it
     (tmp_path / "AGENTS.md").write_text("# drifted\n", encoding="utf-8")

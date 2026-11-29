@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-rules-sync"
-version = "0.1.1"
+version = "0.2.0"
 description = "Sync AI coding agent rules and MCP configs across Codex, Claude Code, Cursor, Windsurf, Copilot, and Gemini CLI from one single source of truth."
 readme = "README.md"
 license = "MIT"

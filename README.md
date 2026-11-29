@@ -1,5 +1,7 @@
 # agent-rules-sync
 
+[中文说明](README_CN.md)
+
 [![CI](https://github.com/HbuAsherLucas/agent-rules-sync/actions/workflows/ci.yml/badge.svg)](https://github.com/HbuAsherLucas/agent-rules-sync/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20(stdlib%20only)-brightgreen.svg)](pyproject.toml)
@@ -30,13 +32,16 @@ pip install -e .
 agent-rules-sync init
 # agent-rules-sync init --from AGENTS.md
 
-# 2. Sync all targets:
+# 2. Check sync status across all tools:
+agent-rules-sync status
+
+# 3. Sync all targets:
 agent-rules-sync sync
 
-# 3. Preview diffs before writing:
+# 4. Preview diffs before writing:
 agent-rules-sync diff
 
-# 4. Enforce zero drift in CI (exit 1 if any target file is out of sync):
+# 5. Enforce zero drift in CI (exit 1 if any target file is out of sync):
 agent-rules-sync check
 ```
 
