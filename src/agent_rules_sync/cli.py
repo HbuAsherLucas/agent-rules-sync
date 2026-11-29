@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -42,6 +43,7 @@ def main(argv: list[str] | None = None) -> int:
 
     p_status = sub.add_parser("status", help="Show sync status table for every configured target file.")
     p_status.add_argument("--targets", help="Comma-separated target list override.")
+    p_status.add_argument("--json", action="store_true", dest="as_json", help="Output machine-readable JSON.")
 
     args = parser.parse_args(argv)
     root = Path(args.root).resolve()
@@ -108,9 +110,15 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "status":
+        rows = []
         for art, status, _ in compute_diffs(root, artifacts):
             badge = "ok" if status == "unchanged" else ("missing" if status == "create" else "drifted")
-            print(f"[{badge:7}] {art.target:9} -> {art.rel_path}")
+            rows.append({"target": art.target, "path": art.rel_path, "status": badge})
+        if args.as_json:
+            print(json.dumps(rows, indent=2))
+        else:
+            for r in rows:
+                print(f"[{r['status']:7}] {r['target']:9} -> {r['path']}")
         return 0
 
     return 2

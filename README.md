@@ -20,6 +20,11 @@
 | **Windsurf** | `.windsurfrules` | — |
 | **GitHub Copilot** | `.github/copilot-instructions.md` | — |
 | **Gemini CLI / Antigravity** | `GEMINI.md` | — |
+| **Cline** | `.clinerules` | — |
+| **Roo Code** | `.roorules` | — |
+| **Aider** | `CONVENTIONS.md` | — |
+
+> **Safe by default:** if a hand-written rule file (without our managed banner) already exists, `agent-rules-sync sync` automatically saves a `.bak` backup before overwriting it.
 
 ## Quickstart
 

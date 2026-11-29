@@ -11,7 +11,7 @@ RULES_FILE = "rules.md"
 MCP_FILE = "mcp.json"
 CONFIG_FILE = "config.json"
 
-DEFAULT_TARGETS = ["codex", "claude", "cursor", "windsurf", "copilot", "gemini"]
+DEFAULT_TARGETS = ["codex", "claude", "cursor", "windsurf", "copilot", "gemini", "cline", "roo", "aider"]
 
 MANAGED_BANNER = "<!-- Managed by agent-rules-sync. Edit .agent-rules/rules.md instead. -->\n\n"
 
@@ -68,6 +68,12 @@ def _render_rule_targets(rules_text: str, targets: list[str]) -> list[TargetArti
             artifacts.append(TargetArtifact("copilot", ".github/copilot-instructions.md", MANAGED_BANNER + body))
         elif t == "gemini":
             artifacts.append(TargetArtifact("gemini", "GEMINI.md", MANAGED_BANNER + body))
+        elif t == "cline":
+            artifacts.append(TargetArtifact("cline", ".clinerules", MANAGED_BANNER + body))
+        elif t == "roo":
+            artifacts.append(TargetArtifact("roo", ".roorules", MANAGED_BANNER + body))
+        elif t == "aider":
+            artifacts.append(TargetArtifact("aider", "CONVENTIONS.md", MANAGED_BANNER + body))
     return artifacts
 
 
@@ -161,14 +167,21 @@ def compute_diffs(root: Path, artifacts: list[TargetArtifact]) -> list[tuple[Tar
     return results
 
 
-def apply_sync(root: Path, artifacts: list[TargetArtifact]) -> dict[str, list[str]]:
-    summary: dict[str, list[str]] = {"created": [], "updated": [], "unchanged": []}
+def apply_sync(root: Path, artifacts: list[TargetArtifact], backup_unmanaged: bool = True) -> dict[str, list[str]]:
+    summary: dict[str, list[str]] = {"created": [], "updated": [], "unchanged": [], "backed_up": []}
     for art, status, _ in compute_diffs(root, artifacts):
         if status == "unchanged":
             summary["unchanged"].append(art.rel_path)
             continue
         dest = root / art.rel_path
         dest.parent.mkdir(parents=True, exist_ok=True)
+        # Protect hand-written unmanaged rule files on first sync by creating a .bak copy
+        if status == "update" and backup_unmanaged and dest.suffix != ".json":
+            existing = dest.read_text(encoding="utf-8", errors="ignore")
+            if "Managed by agent-rules-sync" not in existing:
+                bak = dest.with_name(dest.name + ".bak")
+                bak.write_text(existing, encoding="utf-8")
+                summary["backed_up"].append(str(bak.relative_to(root).as_posix()))
         dest.write_text(art.content, encoding="utf-8")
         if status == "create":
             summary["created"].append(art.rel_path)

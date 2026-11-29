@@ -21,19 +21,23 @@ def test_init_sync_check_and_drift_detection(tmp_path: Path):
         ".windsurfrules",
         ".github/copilot-instructions.md",
         "GEMINI.md",
+        ".clinerules",
+        ".roorules",
+        "CONVENTIONS.md",
         ".mcp.json",
         ".cursor/mcp.json",
     ]:
         assert (tmp_path / expected).exists(), f"missing {expected}"
 
-    # After sync, check passes and status runs cleanly
+    # After sync, check passes and status (--json) runs cleanly
     assert main(["--root", root, "check"]) == 0
-    assert main(["--root", root, "status"]) == 0
+    assert main(["--root", root, "status", "--json"]) == 0
 
-    # Manual edit causes drift -> check fails -> re-sync fixes it
-    (tmp_path / "AGENTS.md").write_text("# drifted\n", encoding="utf-8")
+    # Unmanaged hand-written edit causes drift -> sync backs it up as .bak before overwriting
+    (tmp_path / "AGENTS.md").write_text("# hand-written rules\n", encoding="utf-8")
     assert main(["--root", root, "check"]) == 1
     assert main(["--root", root, "sync"]) == 0
+    assert (tmp_path / "AGENTS.md.bak").exists()
     assert main(["--root", root, "check"]) == 0
 
 
