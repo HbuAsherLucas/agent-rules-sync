@@ -11,7 +11,10 @@ RULES_FILE = "rules.md"
 MCP_FILE = "mcp.json"
 CONFIG_FILE = "config.json"
 
-DEFAULT_TARGETS = ["codex", "claude", "cursor", "windsurf", "copilot", "gemini", "cline", "roo", "aider"]
+DEFAULT_TARGETS = [
+    "codex", "claude", "cursor", "windsurf", "copilot", "gemini",
+    "cline", "roo", "aider", "opencode", "antigravity", "trae", "zed", "junie",
+]
 
 MANAGED_BANNER = "<!-- Managed by agent-rules-sync. Edit .agent-rules/rules.md instead. -->\n\n"
 
@@ -74,6 +77,16 @@ def _render_rule_targets(rules_text: str, targets: list[str]) -> list[TargetArti
             artifacts.append(TargetArtifact("roo", ".roorules", MANAGED_BANNER + body))
         elif t == "aider":
             artifacts.append(TargetArtifact("aider", "CONVENTIONS.md", MANAGED_BANNER + body))
+        elif t == "opencode":
+            artifacts.append(TargetArtifact("opencode", "OPENCODE.md", MANAGED_BANNER + body))
+        elif t == "antigravity":
+            artifacts.append(TargetArtifact("antigravity", ".agents/rules/project.md", MANAGED_BANNER + body))
+        elif t == "trae":
+            artifacts.append(TargetArtifact("trae", ".trae/rules/project_rules.md", MANAGED_BANNER + body))
+        elif t == "zed":
+            artifacts.append(TargetArtifact("zed", ".rules", MANAGED_BANNER + body))
+        elif t == "junie":
+            artifacts.append(TargetArtifact("junie", ".junie/guidelines.md", MANAGED_BANNER + body))
     return artifacts
 
 
